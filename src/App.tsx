@@ -78,7 +78,7 @@ function ProjectCard({ p, first }: { p: Project; first: boolean }) {
       </ul>
       <div className="mt-6 flex flex-wrap gap-2">{p.stack.map((s) => <span key={s} className={pill}>{s}</span>)}</div>
       <div className="mt-6 flex flex-wrap gap-3">
-        <a className={btn} href={LINKS.github} target="_blank" rel="noreferrer"><Github size={16} aria-hidden /> GitHub Repo</a>
+        <a className={btn} href={p.repo ?? LINKS.github} target="_blank" rel="noreferrer"><Github size={16} aria-hidden /> GitHub Repo</a>
         {p.demo && <a className={btn} href={p.demo} target="_blank" rel="noreferrer"><ExternalLink size={16} aria-hidden /> Live Demo</a>}
       </div>
     </article>
