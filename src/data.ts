@@ -7,11 +7,16 @@ export const LINKS = {
   resume: "/Harshit_Mishra_Resume.pdf",
 };
 
-// >>> PASTE YOUR 3 STREAMLIT URLS HERE (replace the "#demo-..." placeholders) <<<
 export const DEMOS = {
-  rag: "#demo-hybrid-rag",
-  elt: "#demo-elt-warehouse",
-  fraud: "#demo-fraud-api",
+  rag: "https://hybrid-rag-citation-engine-trg2on8u8mkz8hcc4rr5jr.streamlit.app/",
+  elt: "https://elt-dbt-warehouse-pzqoswrblqrkqmztca3pnc.streamlit.app/",
+  fraud: "https://fraud-churn-scoring-api-bru5zdoikm4r4f2ptgmzzf.streamlit.app/",
+};
+
+export const REPOS = {
+  rag: "https://github.com/userharshit56/hybrid-rag-citation-engine",
+  elt: "https://github.com/userharshit56/elt-dbt-warehouse",
+  fraud: "https://github.com/userharshit56/fraud-churn-scoring-api",
 };
 
 export const PROOF = [
@@ -24,7 +29,7 @@ export const PROOF = [
 export interface Node { t: string; s?: string }
 export interface Project {
   id: string; title: string; tag: string; flow: Node[];
-  bullets: string[]; stack: string[]; demo?: string;
+  bullets: string[]; stack: string[]; demo?: string; repo?: string;
 }
 
 export const PROJECTS: Project[] = [
@@ -44,6 +49,7 @@ export const PROJECTS: Project[] = [
       "Exposed low-latency /ingest and /ask REST endpoints in FastAPI and deployed a live interactive Q&A app on Streamlit Community Cloud.",
     ],
     stack: ["Python", "FastAPI", "Gemini API", "BM25", "Dense Embeddings", "Pydantic", "Streamlit"],
+    repo: REPOS.rag,
     demo: DEMOS.rag,
   },
   {
@@ -63,6 +69,7 @@ export const PROJECTS: Project[] = [
       "Containerized the multi-service stack with Docker Compose, wired end-to-end test execution into GitHub Actions CI, and shipped an interactive Streamlit BI explorer.",
     ],
     stack: ["Python", "PostgreSQL", "dbt-core", "Docker Compose", "GitHub Actions CI", "SQL", "Streamlit"],
+    repo: REPOS.elt,
     demo: DEMOS.elt,
   },
   {
@@ -81,6 +88,7 @@ export const PROJECTS: Project[] = [
       "Built an interactive Streamlit risk-scoring simulator enabling live threshold tuning, batch prediction testing, and feature-contribution inspection.",
     ],
     stack: ["Python", "XGBoost", "Scikit-Learn", "FastAPI", "Pydantic", "Docker", "OpenAPI", "Streamlit"],
+    repo: REPOS.fraud,
     demo: DEMOS.fraud,
   },
   {
@@ -98,6 +106,7 @@ export const PROJECTS: Project[] = [
       "Founded Maker School, an AI agent and workflow community teaching practical Claude Code, Codex, and n8n automation systems to builders and operators.",
     ],
     stack: ["Claude Code", "Gemini API", "n8n", "Python", "Structured Outputs", "Workflow Automation"],
+    repo: LINKS.github,
   },
 ];
 
